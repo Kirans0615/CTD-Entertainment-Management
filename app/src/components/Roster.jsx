@@ -69,7 +69,7 @@ The murder of Al Casso's younger brother brought forth "Missin U," which honors 
     key: 'joe-cornaggio',
     name: 'Joe Cornaggio',
     genre: 'Jazz · Instrumental',
-    photoFile: 'Joe Cornaggio Photo.jpg',
+    photoFile: 'Joe Cornaggio Photo.webp',
     bioFile: 'Joe Cornaggio Bio.pdf',
     bio: `Guitarist Joe Cornaggio began his professional music career at the age of 14 when he and his band were selected to represent the City of Birmingham, Alabama and perform alongside musicians from Europe at the prestigious Birmingham International Festival of Arts. Members came and went, but opportunities to play and perform as a professional guitarist stayed open to him. Joe also earned a BS in Marketing with an emphasis in Economics from the University of Alabama.
 
