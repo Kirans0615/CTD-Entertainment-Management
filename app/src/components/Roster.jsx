@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ImageOff, Music, Video, UploadCloud } from 'lucide-react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -11,98 +12,263 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 }
 
-const artists = [
+const ASSET_DIR = `${import.meta.env.BASE_URL}media/artists/`
+
+// Flagship artist — featured in his own hero slot above the roster grid.
+const SCOLA = {
+  name: 'Scola Dinero',
+  tagline: 'Flagship Artist · CTD Entertainment',
+  genre: 'R&B',
+  photoFile: 'ScolaDineroLogo.jpg',
+  videoFile: 'Scola Dinero Video Promovlc.mp4',
+  videoPoster: 'scola-dinero-video-poster.jpg',
+  bioFile: 'Scola_Dinero_Bio_2026',
+  bio: `Scola Dinero, born Rufus Waller on March 2, 1978, is an African-American singer, dancer and musician whose career has run from local stages in the early 1990s to the marquee of one of the most successful harmony groups in R&B. Music and dancing were the childhood dreams, and he has spent more than thirty years living both of them.
+
+He has been active in music since the early 1990s, joining The Perfect Combination in 1992 before building a solo career in parallel by the mid-90s. His debut single, "Let's Get Personal," arrived in 1996, followed by the album "One Love, One Struggle," and in 2007 his third album, "Scola's Lost Treasures."
+
+He is best known as the fifth member of the multi-platinum R&B act Dru Hill, a group he has both written for and sung lead on — including "I Love You," "Old Love" and "I Should Be." Scola joined in 2002 and remained with the group until 2008.
+
+Scola is back with Dru Hill for the group's 30th anniversary and the nationwide History of R&B Tour — twenty dates confirmed across twenty cities, opening at the New Jersey Performing Arts Center and running through the Soul Train Cruise in late 2027. On that stage he is part of the sound the audience came for: thirty years of it, still singing the leads and still moving like a front man.`,
+}
+
+// Supporting roster — every artist gets a photo, a song, and a bio.
+const ROSTER = [
   {
-    initials: 'MT',
-    name: 'Marcus T.',
-    genre: 'R&B · Soul',
-    gradient: 'from-[#C9A84C] via-[#9B3A2A] to-[#1a0a00]',
-    accent: '#C9A84C',
-    description: 'Soulful storyteller redefining contemporary R&B for a new generation.',
+    key: 'ace-boogie',
+    name: 'Ace Boogie',
+    aka: 'Mr. Ace',
+    genre: 'R&B · Hip-Hop',
+    photoFile: 'Ace Boogie Photo.jpg',
+    photoPosition: 'center 15%',
+    bioFile: 'Mr.Ace Official bio.docx',
+    bio: `Mr. Ace is a visionary producer, DJ, rapper, poet, TEDx speaker, podcast host, and community builder whose work bridges the worlds of hip hop, reggae, and Rastafari culture. With years of experience producing music, performing on stage, and engaging audiences through speaking and media, he has established himself as a respected voice dedicated to inspiring positive change through art, culture, and education.
+
+Rooted in the principles of Rastafari, Mr. Ace creates thought-provoking hip hop infused with reggae influences, conscious lyricism, and messages of self-awareness, unity, and spiritual growth. His distinctive sound reflects a lifelong commitment to authentic storytelling, cultural preservation, and using music as a catalyst for transformation.
+
+As a seasoned producer and performer, Mr. Ace has spent years crafting music and delivering captivating live performances that connect with audiences on a deeper level. His acclaimed all-vinyl DJ sets blend classic hip hop, reggae, soul, and conscious music into memorable experiences that celebrate culture and community.
+
+Beyond music, Mr. Ace is a TEDx Speaker and podcast host, and the author of "You Are What You Think You Are." As the founder of Nappy Grooves Entertainment, he continues to use music, education, and community engagement to bring people together through concerts, workshops, and cultural events.`,
+    song: { title: 'Till The Morning Comes', comingSoon: true },
   },
   {
-    initials: 'LC',
-    name: 'Lyra Chen',
-    genre: 'Pop · Electronic',
-    gradient: 'from-[#6B4DE6] via-[#C9A84C] to-[#0D0D0D]',
-    accent: '#9B7BE0',
-    description: 'Boundary-pushing pop artist fusing electronic textures with emotional depth.',
+    key: 'al-casso',
+    name: 'Al Casso',
+    genre: 'Hip-Hop',
+    photoFile: 'Al Casso Photo.png',
+    photoPosition: 'center 58%',
+    bioFile: 'Biography_AL_Casso.docx',
+    bio: `Born Allen C. Aur, Al Casso was born and raised by a single mother and grew up the oldest of five children in the Lafayette Projects of Baltimore, Maryland. His name and music have been inspired by his life — a life full of great joy and intense sadness. Called "one of the most creative voices in (holy) hip-hop today" by the Baltimore Times Newspaper, Al Casso was given his name by rap artist Noe Money while collaborating on a song entitled "Getting Hotter."
+
+He began his hip-hop career as "Allen B" on a local radio station, where he debuted his first single, "Let's Cut The Bull," which earned regular rotation on WERQ 92.3 FM. While waiting for his break into the recording industry, he left briefly to become a truck driver to help his family meet their financial obligations — but music and performing were never far from his thoughts.
+
+The murder of Al Casso's younger brother brought forth "Missin U," which honors his short life and mourns his untimely death. After a season of hardship, Al Casso found his faith at St. Martin Church of Christ, married his Dominican wife, and has since built a new hip-hop ministry for the building of God's Kingdom — including the song "If There Was A Least In The Kingdom," inspired by his passion for the lost to be saved. He shares great song chemistry with his producer Dwayne "Da-Wiz" Satterfield.`,
+    song: { title: 'Dr. T', file: 'Dr. T.mp3' },
   },
   {
-    initials: 'DP',
-    name: 'DJ Pharoah',
-    genre: 'Hip-Hop · Production',
-    gradient: 'from-[#D4722A] via-[#5A1A00] to-[#0D0D0D]',
-    accent: '#D4722A',
-    description: 'Producer and DJ whose beats have fueled some of the decade\'s biggest records.',
-  },
-  {
-    initials: 'SR',
-    name: 'Selena Rivers',
-    genre: 'Jazz · Neo-Soul',
-    gradient: 'from-[#2A6B4C] via-[#C9A84C] to-[#0D0D0D]',
-    accent: '#5AC9A0',
-    description: 'Jazz-trained vocalist weaving neo-soul warmth into every breath she takes.',
-  },
-  {
-    initials: 'TV',
-    name: 'The Vanguard',
-    genre: 'Alt · Indie Rock',
-    gradient: 'from-[#4C2A6B] via-[#C9A84C] to-[#0D0D0D]',
-    accent: '#A07AE0',
-    description: 'A genre-bending collective challenging conventions of what a band can be.',
-  },
-  {
-    initials: 'KS',
-    name: 'Kai Santos',
-    genre: 'Afrobeats · World',
-    gradient: 'from-[#C9A84C] via-[#2A4B6B] to-[#0D0D0D]',
-    accent: '#C9A84C',
-    description: 'Global sound architect bridging Afrobeats with jazz and electronic fusion.',
+    key: 'joe-cornaggio',
+    name: 'Joe Cornaggio',
+    genre: 'Jazz · Instrumental',
+    photoFile: 'Joe Cornaggio Photo.jpg',
+    bioFile: 'Joe Cornaggio Bio.pdf',
+    bio: `Guitarist Joe Cornaggio began his professional music career at the age of 14 when he and his band were selected to represent the City of Birmingham, Alabama and perform alongside musicians from Europe at the prestigious Birmingham International Festival of Arts. Members came and went, but opportunities to play and perform as a professional guitarist stayed open to him. Joe also earned a BS in Marketing with an emphasis in Economics from the University of Alabama.
+
+A pivotal moment came when Cleve Eaton — bassist for Count Basie and Ramsey Lewis, considered one of the top three jazz bassists in the world — heard Joe playing in Birmingham and invited him to join his band, The Alabama AllStars. Performing as a trio (bass, drums, guitar), Joe played the band's instrumental melodies and soloed over changes. For over a decade he performed with Cleve, developing a signature style of playing song melodies and improvising.
+
+In 2018 Joe released his first solo EP of original music, "Memories Painted" — positive, upbeat, and melodic. Contributors included Charles DeChant (Hall & Oates), Tommy Calton (1000 Hands Tour with Jon Anderson of YES), John Marsden, and Steady Joseph (1000 Hands Tour, Disney). His playing reflects a recognizable style across a varied range of original music and popular songs.`,
+    song: { title: 'Memories Painted', file: 'Memories Painted.mp3' },
   },
 ]
+
+function assetPath(filename) {
+  return encodeURI(ASSET_DIR + filename)
+}
+
+function PlaceholderSlot({ icon: Icon, label, filename, className = '' }) {
+  return (
+    <div
+      className={`flex flex-col items-center justify-center gap-2 text-center p-6 border border-dashed border-gold/30 bg-ctd-black/40 ${className}`}
+    >
+      <Icon size={22} className="text-gold/60" strokeWidth={1.5} />
+      <span className="font-body text-[11px] uppercase tracking-wider text-white/40">{label}</span>
+      <code className="font-body text-xs text-gold/70 break-all">{filename}</code>
+    </div>
+  )
+}
+
+function ArtistPhoto({ filename, alt, className = '', compact = false, position = 'center' }) {
+  const [failed, setFailed] = useState(false)
+  if (!filename || failed) {
+    if (compact) {
+      return (
+        <div
+          title={`Drop in photo: ${filename || 'photo missing'}`}
+          className={`flex items-center justify-center border border-dashed border-gold/30 bg-ctd-black/40 ${className}`}
+        >
+          <ImageOff size={20} className="text-gold/60" strokeWidth={1.5} />
+        </div>
+      )
+    }
+    return (
+      <PlaceholderSlot
+        icon={ImageOff}
+        label="Drop in photo"
+        filename={filename || 'photo missing'}
+        className={className}
+      />
+    )
+  }
+  return (
+    <img
+      src={assetPath(filename)}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={`object-cover ${className}`}
+      style={{ objectPosition: position }}
+    />
+  )
+}
+
+function ArtistAudio({ song }) {
+  const [failed, setFailed] = useState(false)
+  if (!song) return null
+  if (song.comingSoon) {
+    return (
+      <div className="flex items-center gap-2 border border-dashed border-gold/25 bg-ctd-black/40 px-3 py-2">
+        <Music size={14} className="text-gold/60 shrink-0" />
+        <span className="font-body text-xs text-white/40">
+          <span className="text-gold/70">{song.title}</span> — audio coming soon
+        </span>
+      </div>
+    )
+  }
+  if (failed) {
+    return <PlaceholderSlot icon={Music} label={`Song · "${song.title}"`} filename={song.file} />
+  }
+  return (
+    <div className="w-full">
+      <div className="flex items-center gap-2 mb-2">
+        <Music size={14} className="text-gold" />
+        <span className="font-body text-xs uppercase tracking-wider text-white/50">{song.title}</span>
+      </div>
+      <audio
+        controls
+        preload="metadata"
+        src={assetPath(song.file)}
+        onError={() => setFailed(true)}
+        className="w-full h-10 accent-gold"
+      >
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  )
+}
+
+function ArtistVideo({ filename, poster }) {
+  const [failed, setFailed] = useState(false)
+  if (!filename || failed) {
+    return (
+      <PlaceholderSlot
+        icon={Video}
+        label="Drop in promo video"
+        filename={filename || 'video missing'}
+        className="aspect-video w-full"
+      />
+    )
+  }
+  return (
+    <video
+      controls
+      preload="none"
+      poster={poster ? assetPath(poster) : undefined}
+      src={assetPath(filename)}
+      onError={() => setFailed(true)}
+      className="w-full aspect-video bg-black object-cover"
+    />
+  )
+}
+
+function ArtistBio({ bio, bioFile, clamp = false }) {
+  if (bio) {
+    return (
+      <div className={clamp ? 'max-h-40 overflow-y-auto pr-2' : ''}>
+        {bio.split('\n\n').map((para, i) => (
+          <p key={i} className="font-body text-sm text-white/60 leading-relaxed mb-3 last:mb-0">
+            {para}
+          </p>
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className="flex items-start gap-2 border border-dashed border-gold/25 bg-ctd-black/40 p-4">
+      <UploadCloud size={16} className="text-gold/60 shrink-0 mt-0.5" />
+      <p className="font-body text-xs text-white/40 leading-relaxed">
+        Bio pending — insert text from <code className="text-gold/70">{bioFile}</code>.
+      </p>
+    </div>
+  )
+}
+
+function FeaturedArtist() {
+  return (
+    <motion.div
+      variants={fadeUp}
+      className="relative rounded-2xl overflow-hidden border border-gold/25 bg-ctd-card mb-10 md:mb-14"
+    >
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+      <div className="grid md:grid-cols-5 gap-0">
+        {/* Media column */}
+        <div className="md:col-span-3 flex flex-col">
+          <ArtistVideo filename={SCOLA.videoFile} poster={SCOLA.videoPoster} />
+        </div>
+        {/* Info column */}
+        <div className="md:col-span-2 p-6 md:p-8 flex flex-col gap-5">
+          <div className="inline-flex items-center gap-2 self-start text-[11px] font-body font-medium tracking-wider uppercase text-gold border border-gold/40 rounded-full px-3 py-1.5">
+            {SCOLA.tagline}
+          </div>
+          <div className="flex items-center gap-4">
+            <ArtistPhoto
+              filename={SCOLA.photoFile}
+              alt={SCOLA.name}
+              compact
+              className="w-20 h-20 rounded-full border-2 border-gold/40 shrink-0"
+            />
+            <div>
+              <h3 className="font-display text-3xl font-semibold text-white leading-tight">{SCOLA.name}</h3>
+              <div className="font-body text-xs tracking-wider uppercase mt-1 text-gold/70">{SCOLA.genre}</div>
+            </div>
+          </div>
+          <ArtistBio bio={SCOLA.bio} bioFile={SCOLA.bioFile} clamp />
+        </div>
+      </div>
+    </motion.div>
+  )
+}
 
 function ArtistCard({ artist }) {
   return (
     <motion.div
       variants={fadeUp}
-      className="group relative rounded-2xl overflow-hidden cursor-pointer"
-      whileHover={{ y: -6, scale: 1.02 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
+      className="flex flex-col rounded-2xl overflow-hidden border border-ctd-border bg-ctd-card"
     >
-      {/* Gradient background */}
-      <div className={`aspect-[3/4] bg-gradient-to-b ${artist.gradient} relative`}>
-        {/* Inner grain */}
-        <div className="absolute inset-0 opacity-20"
-          style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.75\' numOctaves=\'4\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")', backgroundSize: '150px' }}
-        />
-
-        {/* Initials */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span
-            className="font-display text-7xl font-semibold leading-none select-none opacity-90"
-            style={{ color: artist.accent }}
-          >
-            {artist.initials}
-          </span>
+      <ArtistPhoto
+        filename={artist.photoFile}
+        alt={artist.name}
+        className="w-full aspect-[4/3]"
+        position={artist.photoPosition}
+      />
+      <div className="flex flex-col gap-4 p-5 flex-1">
+        <div>
+          <h3 className="font-display text-2xl font-semibold text-white leading-tight">
+            {artist.name}
+            {artist.aka && <span className="font-body text-sm text-white/40 font-normal"> ({artist.aka})</span>}
+          </h3>
+          <div className="font-body text-xs tracking-wider uppercase mt-1 text-gold/70">{artist.genre}</div>
         </div>
-
-        {/* Hover overlay */}
-        <div className="absolute inset-0 bg-ctd-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center p-6">
-          <div className="text-center">
-            <p className="font-body text-sm text-white/80 leading-relaxed mb-4">{artist.description}</p>
-            <div className="inline-flex items-center gap-2 text-xs font-body font-medium text-gold border border-gold/40 rounded-full px-4 py-2">
-              View Profile <ArrowUpRight size={12} />
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom info (always visible) */}
-        <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-ctd-black/90 to-transparent">
-          <div className="font-display text-lg font-semibold text-white">{artist.name}</div>
-          <div className="font-body text-xs tracking-wider uppercase mt-1" style={{ color: artist.accent + 'CC' }}>
-            {artist.genre}
-          </div>
+        <ArtistBio bio={artist.bio} bioFile={artist.bioFile} clamp />
+        <div className="mt-auto pt-1">
+          <ArtistAudio song={artist.song} />
         </div>
       </div>
     </motion.div>
@@ -136,28 +302,20 @@ export default function Roster() {
           </motion.p>
         </motion.div>
 
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
+          <FeaturedArtist />
+        </motion.div>
+
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-40px' }}
-          className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
         >
-          {artists.map((artist) => (
-            <ArtistCard key={artist.name} artist={artist} />
+          {ROSTER.map((artist) => (
+            <ArtistCard key={artist.key} artist={artist} />
           ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 text-center"
-        >
-          <p className="font-body text-white/30 text-sm">
-            + More artists represented across genres and disciplines
-          </p>
         </motion.div>
       </div>
     </section>
