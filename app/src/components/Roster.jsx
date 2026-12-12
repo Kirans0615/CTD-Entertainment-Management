@@ -49,7 +49,7 @@ Rooted in the principles of Rastafari, Mr. Ace creates thought-provoking hip hop
 As a seasoned producer and performer, Mr. Ace has spent years crafting music and delivering captivating live performances that connect with audiences on a deeper level. His acclaimed all-vinyl DJ sets blend classic hip hop, reggae, soul, and conscious music into memorable experiences that celebrate culture and community.
 
 Beyond music, Mr. Ace is a TEDx Speaker and podcast host, and the author of "You Are What You Think You Are." As the founder of Nappy Grooves Entertainment, he continues to use music, education, and community engagement to bring people together through concerts, workshops, and cultural events.`,
-    song: { title: 'Till The Morning Comes', comingSoon: true },
+    song: { title: 'Till The Morning Comes', file: 'Till The Morning Comes.mp3', startAt: 40 },
   },
   {
     key: 'al-casso',
@@ -156,6 +156,9 @@ function ArtistAudio({ song }) {
         preload="metadata"
         src={assetPath(song.file)}
         onError={() => setFailed(true)}
+        onLoadedMetadata={(e) => {
+          if (song.startAt) e.currentTarget.currentTime = song.startAt
+        }}
         className="w-full h-10 accent-gold"
       >
         Your browser does not support the audio element.
