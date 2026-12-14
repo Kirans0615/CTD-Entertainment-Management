@@ -76,7 +76,7 @@ The murder of Al Casso's younger brother brought forth "Missin U," which honors 
 A pivotal moment came when Cleve Eaton — bassist for Count Basie and Ramsey Lewis, considered one of the top three jazz bassists in the world — heard Joe playing in Birmingham and invited him to join his band, The Alabama AllStars. Performing as a trio (bass, drums, guitar), Joe played the band's instrumental melodies and soloed over changes. For over a decade he performed with Cleve, developing a signature style of playing song melodies and improvising.
 
 In 2018 Joe released his first solo EP of original music, "Memories Painted" — positive, upbeat, and melodic. Contributors included Charles DeChant (Hall & Oates), Tommy Calton (1000 Hands Tour with Jon Anderson of YES), John Marsden, and Steady Joseph (1000 Hands Tour, Disney). His playing reflects a recognizable style across a varied range of original music and popular songs.`,
-    song: { title: 'Memories Painted', file: 'Memories Painted.mp3' },
+    song: { title: 'Memories Painted', file: 'Memories Painted.mp3', startAt: 5 },
   },
 ]
 
