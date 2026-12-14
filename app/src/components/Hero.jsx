@@ -36,7 +36,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ctd-black"
+      className="relative min-h-screen flex items-start justify-center overflow-hidden bg-ctd-black pt-32 pb-16"
     >
       {/* Background video — autoplays muted + looped; poster shows until it can play */}
       <motion.div style={{ scale: videoScale }} className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -181,7 +181,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1.2 }}
           className="mt-16 flex flex-wrap items-center justify-center gap-y-3 text-white/60"
         >
-          {['50+ Artists', '15+ Years', '200+ Projects', '30+ Cities'].map((stat, i) => (
+          {['150+ Artists', '15+ Years', '200+ Projects', '50+ Cities'].map((stat, i) => (
             <div key={stat} className="flex items-center">
               {i > 0 && <span className="mx-5 sm:mx-7 h-3 w-px bg-gold/40" />}
               <span className="text-[11px] font-body tracking-[0.22em] uppercase">{stat}</span>

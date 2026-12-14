@@ -45,7 +45,7 @@ export default function About() {
             </motion.h2>
             <div className="gold-divider" />
             <motion.p variants={fadeUp} className="font-body text-white/60 text-base leading-relaxed mb-4">
-              CTD Entertainment Management was founded on a singular belief: that the richness of human
+              CTD Entertainment Management was founded in 1989 on a singular belief: that the richness of human
               expression deserves an equally rich platform. We exist to create diversity among the music
               masses — championing artists whose voices might otherwise go unheard.
             </motion.p>
@@ -77,7 +77,7 @@ export default function About() {
             className="relative"
           >
             {/* Main card */}
-            <div className="relative rounded-3xl overflow-hidden border border-white/5 bg-ctd-card p-10">
+            <div className="relative rounded-3xl overflow-hidden border border-white/5 bg-ctd-card pt-10 px-10 pb-20">
               {/* Corner accent */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-gold/20 to-transparent rounded-bl-3xl" />
               <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-warm/10 to-transparent rounded-tr-3xl" />
@@ -94,10 +94,10 @@ export default function About() {
                 {/* Mini stats */}
                 <div className="grid grid-cols-2 gap-6">
                   {[
-                    { num: '50+', label: 'Artists Managed' },
+                    { num: '150+', label: 'Artists Managed' },
                     { num: '15+', label: 'Years Experience' },
                     { num: '200+', label: 'Projects Delivered' },
-                    { num: '30+', label: 'Cities Reached' },
+                    { num: '50+', label: 'Cities Reached' },
                   ].map(({ num, label }) => (
                     <div key={label}>
                       <div className="font-display text-3xl font-semibold text-gold">{num}</div>

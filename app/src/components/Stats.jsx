@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const stats = [
-  { end: 50, suffix: '+', label: 'Artists Managed', desc: 'Across genres and disciplines' },
+  { end: 150, suffix: '+', label: 'Artists Managed', desc: 'All-time, since 1989' },
   { end: 15, suffix: '+', label: 'Years in Industry', desc: 'Building careers and legacies' },
   { end: 200, suffix: '+', label: 'Projects Delivered', desc: 'From records to tours' },
-  { end: 30, suffix: '+', label: 'Cities Reached', desc: 'Global footprint, local heart' },
+  { end: 50, suffix: '+', label: 'Cities Reached', desc: 'Global footprint, local heart' },
 ]
 
 function Counter({ end, suffix, duration = 2 }) {
