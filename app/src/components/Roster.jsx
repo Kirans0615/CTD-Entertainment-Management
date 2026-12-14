@@ -63,7 +63,7 @@ Beyond music, Mr. Ace is a TEDx Speaker and podcast host, and the author of "You
 He began his hip-hop career as "Allen B" on a local radio station, where he debuted his first single, "Let's Cut The Bull," which earned regular rotation on WERQ 92.3 FM. While waiting for his break into the recording industry, he left briefly to become a truck driver to help his family meet their financial obligations — but music and performing were never far from his thoughts.
 
 The murder of Al Casso's younger brother brought forth "Missin U," which honors his short life and mourns his untimely death. After a season of hardship, Al Casso found his faith at St. Martin Church of Christ, married his Dominican wife, and has since built a new hip-hop ministry for the building of God's Kingdom — including the song "If There Was A Least In The Kingdom," inspired by his passion for the lost to be saved. He shares great song chemistry with his producer Dwayne "Da-Wiz" Satterfield.`,
-    song: { title: 'Dr. T', file: 'Dr. T.mp3' },
+    song: { title: 'When Praises Go Up (feat. ATTW 7even)', file: 'When Praises Go Up (feat. ATTW 7even).mp3' },
   },
   {
     key: 'joe-cornaggio',
