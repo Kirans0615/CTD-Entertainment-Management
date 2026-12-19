@@ -12,9 +12,8 @@ The site at https://ctd-entertainmentmanagement.com/new/ runs this app inside on
 - The contact form posts to an Elementor Pro form that lives on a separate draft page
   ("Website contact form", page ID 279, form ID `defb717`). That form emails the site's admin
   address and saves each message under Elementor > Submissions. Do not delete that page.
-- In `window.CTD_CONFIG`, `email` and `socials` (`instagram`, `facebook`, `x`, `youtube`,
-  `spotify`, `linkedin`) are empty, so the email row and social icons stay hidden until real
-  values are filled in.
+- `window.CTD_CONFIG` holds the contact email and social links. Only Facebook is set; add
+  `instagram`, `x`, `youtube`, `spotify` or `linkedin` URLs to `socials` to show more icons.
 
 To ship a change: rebuild, upload the new `ctd-app.js` to the media library as a `.txt` file
 with a new name (the page currently loads `ctd-app-v5.txt`), and point `var u` in the page at
