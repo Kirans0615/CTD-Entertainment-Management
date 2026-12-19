@@ -195,7 +195,7 @@ export default function Hero() {
       <motion.button
         onClick={scrollToAbout}
         aria-label="Scroll to About"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 hover:text-gold/60 transition-colors cursor-pointer"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-white/30 hover:text-gold/60 transition-colors cursor-pointer"
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
       >
