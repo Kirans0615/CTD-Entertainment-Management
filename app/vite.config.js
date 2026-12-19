@@ -11,7 +11,8 @@ export default defineConfig(({ mode }) =>
         publicDir: false,
         build: {
           outDir: '../wp-build',
-          emptyOutDir: true,
+          // README.md and page.html live here too, so never empty the folder.
+          emptyOutDir: false,
           rollupOptions: {
             output: {
               format: 'iife',
