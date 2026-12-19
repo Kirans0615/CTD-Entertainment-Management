@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown, Sparkles } from 'lucide-react'
 
-const LOGO = 'https://raw.githubusercontent.com/Kirans0615/CTD-Entertainment-Management/main/mainlogo.jpg'
+import { LOGO, asset } from '../asset'
 
-const VIDEO = `${import.meta.env.BASE_URL}media/hero-concert.mp4`
-const POSTER = `${import.meta.env.BASE_URL}media/hero-concert-poster.jpg`
+const VIDEO = asset('hero-concert.mp4')
+const POSTER = asset('hero-concert-poster.jpg')
 
 export default function Hero() {
   const ref = useRef(null)

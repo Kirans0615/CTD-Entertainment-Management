@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ImageOff, Music, Video, UploadCloud } from 'lucide-react'
+import { asset } from '../asset'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -12,7 +13,6 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 }
 
-const ASSET_DIR = `${import.meta.env.BASE_URL}media/artists/`
 
 // Flagship artist — featured in his own hero slot above the roster grid.
 const SCOLA = {
@@ -81,7 +81,7 @@ In 2018 Joe released his first solo EP of original music, "Memories Painted" —
 ]
 
 function assetPath(filename) {
-  return encodeURI(ASSET_DIR + filename)
+  return asset(`artists/${filename}`)
 }
 
 function PlaceholderSlot({ icon: Icon, label, filename, className = '' }) {

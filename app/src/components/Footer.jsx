@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Instagram, Twitter, Youtube, Music2, Linkedin } from 'lucide-react'
 
-const LOGO = 'https://raw.githubusercontent.com/Kirans0615/CTD-Entertainment-Management/main/mainlogo.jpg'
+import { LOGO } from '../asset'
 
 const navLinks = [
   { label: 'About', href: '#about' },
