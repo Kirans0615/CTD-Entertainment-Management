@@ -3,36 +3,58 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 import { LOGO } from '../asset'
-
-const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Artists', href: '#roster' },
-  { label: 'Process', href: '#process' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact', href: '#contact' },
-]
+import { NAV_LINKS as links, scrollToHash } from '../nav-links'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Highlight the link for the section currently under the nav.
+  useEffect(() => {
+    const sections = links.map((l) => document.querySelector(l.href)).filter(Boolean)
+    if (!sections.length || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    sections.forEach((s) => io.observe(s))
+    const onTop = () => window.scrollY < 200 && setActive('')
+    window.addEventListener('scroll', onTop, { passive: true })
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', onTop)
+    }
+  }, [])
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   const handleLink = (e, href) => {
     e.preventDefault()
     setMenuOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    scrollToHash(href)
   }
 
   return (
     <>
       <motion.nav
+        aria-label="Main"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'bg-ctd-black/95 backdrop-blur-xl border-b border-white/5 shadow-[0_1px_0_rgba(201,168,76,0.1)]'
@@ -70,10 +92,17 @@ export default function Nav() {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLink(e, link.href)}
-                className="text-sm font-body text-white/60 hover:text-gold transition-colors duration-200 tracking-wide relative group"
+                aria-current={active === link.href ? 'location' : undefined}
+                className={`text-sm font-body hover:text-gold transition-colors duration-200 tracking-wide relative group ${
+                  active === link.href ? 'text-gold' : 'text-white/60'
+                }`}
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
+                <span
+                  className={`absolute -bottom-1 left-0 h-px bg-gold group-hover:w-full transition-all duration-300 ${
+                    active === link.href ? 'w-full' : 'w-0'
+                  }`}
+                />
               </a>
             ))}
             <a
@@ -89,7 +118,9 @@ export default function Nav() {
           <button
             className="md:hidden w-10 h-10 flex items-center justify-center text-white/70 hover:text-gold transition-colors rounded-lg"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -100,6 +131,7 @@ export default function Nav() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-menu"
             className="fixed inset-0 z-40 md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -123,7 +155,10 @@ export default function Nav() {
                     key={link.label}
                     href={link.href}
                     onClick={(e) => handleLink(e, link.href)}
-                    className="text-lg font-body text-white/70 hover:text-gold transition-colors py-3 border-b border-white/5 last:border-0"
+                    aria-current={active === link.href ? 'location' : undefined}
+                    className={`text-lg font-body hover:text-gold transition-colors py-3 border-b border-white/5 last:border-0 ${
+                      active === link.href ? 'text-gold' : 'text-white/70'
+                    }`}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: i * 0.05 }}

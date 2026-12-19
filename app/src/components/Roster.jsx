@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ImageOff, Music, Video, UploadCloud } from 'lucide-react'
+import { ImageOff, Music, Video, UploadCloud, Play, Pause, ChevronDown } from 'lucide-react'
 import { asset } from '../asset'
 
 const fadeUp = {
@@ -39,7 +39,7 @@ const ROSTER = [
     name: 'Ace Boogie',
     aka: 'Mr. Ace',
     genre: 'R&B · Hip-Hop',
-    photoFile: 'Ace Boogie Photo.jpg',
+    photoFile: 'Ace Boogie Photo.webp',
     photoPosition: 'center 15%',
     bioFile: 'Mr.Ace Official bio.docx',
     bio: `Mr. Ace is a visionary producer, DJ, rapper, poet, TEDx speaker, podcast host, and community builder whose work bridges the worlds of hip hop, reggae, and Rastafari culture. With years of experience producing music, performing on stage, and engaging audiences through speaking and media, he has established himself as a respected voice dedicated to inspiring positive change through art, culture, and education.
@@ -55,7 +55,7 @@ Beyond music, Mr. Ace is a TEDx Speaker and podcast host, and the author of "You
     key: 'al-casso',
     name: 'Al Casso',
     genre: 'Hip-Hop',
-    photoFile: 'Al Casso Photo.png',
+    photoFile: 'Al Casso Photo.webp',
     photoPosition: 'center 58%',
     bioFile: 'Biography_AL_Casso.docx',
     bio: `Born Allen C. Aur, Al Casso was born and raised by a single mother and grew up the oldest of five children in the Lafayette Projects of Baltimore, Maryland. His name and music have been inspired by his life — a life full of great joy and intense sadness. Called "one of the most creative voices in (holy) hip-hop today" by the Baltimore Times Newspaper, Al Casso was given his name by rap artist Noe Money while collaborating on a song entitled "Getting Hotter."
@@ -122,6 +122,8 @@ function ArtistPhoto({ filename, alt, className = '', compact = false, position 
     <img
       src={assetPath(filename)}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={`object-cover ${className}`}
       style={{ objectPosition: position }}
@@ -145,30 +147,106 @@ function ArtistAudio({ song }) {
   if (failed) {
     return <PlaceholderSlot icon={Music} label={`Song · "${song.title}"`} filename={song.file} />
   }
+  return <AudioPlayer song={song} onError={() => setFailed(true)} />
+}
+
+function clock(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00'
+  const s = Math.floor(seconds)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+// Starting any track or video pauses whatever else is playing.
+const PLAY_EVENT = 'ctd:media-play'
+function announcePlay(el) {
+  window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: el }))
+}
+function usePauseWhenOthersPlay(ref) {
+  useEffect(() => {
+    const onOther = (e) => {
+      if (ref.current && e.detail !== ref.current && !ref.current.paused) ref.current.pause()
+    }
+    window.addEventListener(PLAY_EVENT, onOther)
+    return () => window.removeEventListener(PLAY_EVENT, onOther)
+  }, [ref])
+}
+
+function AudioPlayer({ song, onError }) {
+  const audioRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [time, setTime] = useState(song.startAt || 0)
+  const [duration, setDuration] = useState(0)
+  usePauseWhenOthersPlay(audioRef)
+
+  const toggle = () => {
+    const a = audioRef.current
+    if (!a) return
+    if (a.paused) a.play().catch(() => {})
+    else a.pause()
+  }
+  const seek = (e) => {
+    const a = audioRef.current
+    const t = Number(e.target.value)
+    if (a) a.currentTime = t
+    setTime(t)
+  }
+  const pct = duration ? (time / duration) * 100 : 0
+
   return (
-    <div className="w-full">
-      <div className="flex items-center gap-2 mb-2">
-        <Music size={14} className="text-gold" />
-        <span className="font-body text-xs uppercase tracking-wider text-white/50">{song.title}</span>
-      </div>
+    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
       <audio
-        controls
+        ref={audioRef}
         preload="metadata"
         src={assetPath(song.file)}
-        onError={() => setFailed(true)}
+        onError={onError}
         onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration)
           if (song.startAt) e.currentTarget.currentTime = song.startAt
         }}
-        className="w-full h-10 accent-gold"
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onPlay={(e) => {
+          setPlaying(true)
+          announcePlay(e.currentTarget)
+        }}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={`${playing ? 'Pause' : 'Play'} ${song.title}`}
+        className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-gold to-warm text-ctd-black flex items-center justify-center transition-transform duration-200 hover:scale-105"
       >
-        Your browser does not support the audio element.
-      </audio>
+        {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="font-body text-xs uppercase tracking-wider text-white/60 truncate">{song.title}</span>
+          <span className="font-body text-[11px] text-white/40 tabular-nums shrink-0">
+            {clock(time)} / {clock(duration)}
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={duration || 0}
+          step="any"
+          value={Math.min(time, duration || 0)}
+          onChange={seek}
+          aria-label={`Seek ${song.title}`}
+          aria-valuetext={`${clock(time)} of ${clock(duration)}`}
+          className="ctd-seek block"
+          style={{ '--p': `${pct}%` }}
+        />
+      </div>
     </div>
   )
 }
 
 function ArtistVideo({ filename, poster }) {
   const [failed, setFailed] = useState(false)
+  const videoRef = useRef(null)
+  usePauseWhenOthersPlay(videoRef)
   if (!filename || failed) {
     return (
       <PlaceholderSlot
@@ -181,7 +259,10 @@ function ArtistVideo({ filename, poster }) {
   }
   return (
     <video
+      ref={videoRef}
       controls
+      playsInline
+      onPlay={(e) => announcePlay(e.currentTarget)}
       preload="none"
       poster={poster ? assetPath(poster) : undefined}
       src={assetPath(filename)}
@@ -191,15 +272,33 @@ function ArtistVideo({ filename, poster }) {
   )
 }
 
-function ArtistBio({ bio, bioFile, clamp = false }) {
+function ArtistBio({ bio, bioFile, name, clamp = false }) {
+  const [open, setOpen] = useState(false)
   if (bio) {
+    const paragraphs = bio.split('\n\n').map((para, i) => (
+      <p key={i} className="font-body text-sm text-white/60 leading-relaxed mb-3 last:mb-0">
+        {para}
+      </p>
+    ))
+    if (!clamp) return <div>{paragraphs}</div>
     return (
-      <div className={clamp ? 'max-h-40 overflow-y-auto pr-2' : ''}>
-        {bio.split('\n\n').map((para, i) => (
-          <p key={i} className="font-body text-sm text-white/60 leading-relaxed mb-3 last:mb-0">
-            {para}
-          </p>
-        ))}
+      <div>
+        <div className="relative">
+          <div className={open ? '' : 'max-h-40 overflow-hidden'}>{paragraphs}</div>
+          {!open && (
+            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-ctd-card pointer-events-none" />
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={`${open ? 'Show less of' : 'Read the full bio of'} ${name}`}
+          className="mt-3 inline-flex items-center gap-1.5 font-body text-xs uppercase tracking-wider text-gold/70 hover:text-gold transition-colors"
+        >
+          {open ? 'Show less' : 'Read full bio'}
+          <ChevronDown size={14} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+        </button>
       </div>
     )
   }
@@ -242,7 +341,7 @@ function FeaturedArtist() {
               <div className="font-body text-xs tracking-wider uppercase mt-1 text-gold/70">{SCOLA.genre}</div>
             </div>
           </div>
-          <ArtistBio bio={SCOLA.bio} bioFile={SCOLA.bioFile} clamp />
+          <ArtistBio bio={SCOLA.bio} bioFile={SCOLA.bioFile} name={SCOLA.name} clamp />
         </div>
       </div>
     </motion.div>
@@ -269,7 +368,7 @@ function ArtistCard({ artist }) {
           </h3>
           <div className="font-body text-xs tracking-wider uppercase mt-1 text-gold/70">{artist.genre}</div>
         </div>
-        <ArtistBio bio={artist.bio} bioFile={artist.bioFile} clamp />
+        <ArtistBio bio={artist.bio} bioFile={artist.bioFile} name={artist.name} clamp />
         <div className="mt-auto pt-1">
           <ArtistAudio song={artist.song} />
         </div>

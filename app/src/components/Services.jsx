@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Users, Mic2, Briefcase, CalendarDays, Palette, TrendingUp } from 'lucide-react'
+import { Users, Mic2, Briefcase, CalendarDays, Palette, TrendingUp, ArrowRight } from 'lucide-react'
+import { scrollToHash } from '../nav-links'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -72,10 +73,19 @@ function ServiceCard({ service, index }) {
         </div>
         <h3 className="font-display text-xl font-semibold text-white mb-3">{service.title}</h3>
         <p className="font-body text-sm text-white/50 leading-relaxed">{service.desc}</p>
-        <div className="mt-6 flex items-center gap-2 text-gold/0 group-hover:text-gold/70 transition-colors duration-300">
-          <span className="text-xs font-body tracking-wider uppercase">Learn More</span>
-          <span className="text-xs">→</span>
-        </div>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault()
+            window.dispatchEvent(new CustomEvent('ctd:project-type', { detail: service.title }))
+            scrollToHash('#contact')
+          }}
+          aria-label={`Ask about ${service.title}`}
+          className="mt-6 inline-flex items-center gap-2 text-gold/50 group-hover:text-gold hover:text-gold-light transition-colors duration-300"
+        >
+          <span className="text-xs font-body tracking-wider uppercase">Ask about this</span>
+          <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
       </div>
     </motion.div>
   )

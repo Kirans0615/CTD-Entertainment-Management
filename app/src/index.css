@@ -74,3 +74,116 @@ body {
     @apply w-16 h-px bg-gradient-to-r from-gold to-transparent my-6;
   }
 }
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid #E4C76B;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #C9A84C;
+  color: #080808;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Clients marquee */
+.ctd-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.ctd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ctd-marquee 70s linear infinite;
+}
+.ctd-marquee-reverse .ctd-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 90s;
+}
+.ctd-marquee:hover .ctd-marquee-track,
+.ctd-marquee:focus-within .ctd-marquee-track {
+  animation-play-state: paused;
+}
+.ctd-marquee-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@keyframes ctd-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ctd-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ctd-marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .ctd-marquee-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+    padding: 0 1.5rem;
+  }
+  .ctd-marquee-row[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Audio player seek bar */
+.ctd-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.ctd-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #C9A84C var(--p, 0%), rgba(255, 255, 255, 0.14) var(--p, 0%));
+}
+.ctd-seek::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #C9A84C var(--p, 0%), rgba(255, 255, 255, 0.14) var(--p, 0%));
+}
+.ctd-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #E4C76B;
+  border: 0;
+}
+.ctd-seek::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #E4C76B;
+  border: 0;
+}

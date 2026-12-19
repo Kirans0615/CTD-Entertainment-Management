@@ -1,28 +1,12 @@
 import { motion } from 'framer-motion'
-import { Instagram, Twitter, Youtube, Music2, Linkedin } from 'lucide-react'
 
 import { LOGO } from '../asset'
-
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Artists', href: '#roster' },
-  { label: 'Process', href: '#process' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const socials = [
-  { icon: Instagram, label: 'Instagram', href: '#' },
-  { icon: Twitter, label: 'X / Twitter', href: '#' },
-  { icon: Youtube, label: 'YouTube', href: '#' },
-  { icon: Music2, label: 'Spotify', href: '#' },
-  { icon: Linkedin, label: 'LinkedIn', href: '#' },
-]
+import { NAV_LINKS as navLinks, scrollToHash } from '../nav-links'
+import Socials, { socials } from './Socials'
 
 const handleLink = (e, href) => {
   e.preventDefault()
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  scrollToHash(href)
 }
 
 export default function Footer() {
@@ -87,18 +71,15 @@ export default function Footer() {
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             <div className="font-body text-xs text-white/30 uppercase tracking-[0.2em] mb-5">Connect</div>
-            <div className="flex gap-3 mb-8">
-              {socials.map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-white/40 hover:text-gold hover:border-gold/30 hover:bg-gold/10 transition-all duration-200"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
+            {socials.length > 0 ? (
+              <div className="mb-8">
+                <Socials size="sm" />
+              </div>
+            ) : (
+              <p className="font-body text-white/40 text-sm leading-relaxed max-w-xs mb-6">
+                Artists, event planners and partners — tell us what you are working on.
+              </p>
+            )}
             <a
               href="#contact"
               onClick={(e) => handleLink(e, '#contact')}

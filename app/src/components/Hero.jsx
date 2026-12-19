@@ -46,7 +46,7 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster={POSTER}
           disablePictureInPicture
           disableRemotePlayback
@@ -104,7 +104,8 @@ export default function Hero() {
             />
             <img
               src={LOGO}
-              alt="CTD Entertainment Management"
+              alt="CTD Entertainment Management crest"
+              fetchpriority="high"
               className="relative h-32 w-32 md:h-40 md:w-40 rounded-full object-cover ring-2 ring-gold/50 shadow-[0_0_60px_rgba(201,168,76,0.25)]"
             />
           </div>
@@ -193,6 +194,7 @@ export default function Hero() {
       {/* Scroll cue */}
       <motion.button
         onClick={scrollToAbout}
+        aria-label="Scroll to About"
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 hover:text-gold/60 transition-colors cursor-pointer"
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
