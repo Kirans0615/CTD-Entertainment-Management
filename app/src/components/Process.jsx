@@ -39,9 +39,6 @@ export default function Process() {
     <section id="process" className="py-32 bg-ctd-black relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/15 to-transparent" />
 
-      {/* Vertical center line (desktop) */}
-      <div className="hidden md:block absolute left-1/2 top-44 bottom-20 w-px bg-gradient-to-b from-gold/30 via-gold/10 to-transparent -translate-x-1/2" />
-
       <div className="section-wrapper">
         <motion.div
           initial="hidden"
