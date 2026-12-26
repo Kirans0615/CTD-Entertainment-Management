@@ -16,5 +16,5 @@ The site at https://ctd-entertainmentmanagement.com/new/ runs this app inside on
   `instagram`, `x`, `youtube`, `spotify` or `linkedin` URLs to `socials` to show more icons.
 
 To ship a change: rebuild, upload the new `ctd-app.js` to the media library as a `.txt` file
-with a new name (the page currently loads `ctd-app-v6.txt`), and point `var u` in the page at
+with a new name (the page currently loads `ctd-app-v7.txt`), and point `var u` in the page at
 the new file's URL.

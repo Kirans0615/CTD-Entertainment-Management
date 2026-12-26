@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Search, Map, Zap, Rocket, BarChart3 } from 'lucide-react'
+import { ArrowRight, Search, Map, Zap, Rocket, BarChart3 } from 'lucide-react'
+import { scrollToHash } from '../nav-links'
 
 const steps = [
   {
@@ -107,6 +108,21 @@ export default function Process() {
             )
           })}
         </div>
+
+        <p className="mt-14 text-center font-body text-white/60">
+          Wondering about commission, contract length or ownership?{' '}
+          <a
+            href="#faq"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToHash('#faq')
+            }}
+            className="inline-flex items-center gap-1.5 text-gold hover:text-gold-light transition-colors"
+          >
+            Read the FAQ
+            <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        </p>
       </div>
     </section>
   )

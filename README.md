@@ -50,6 +50,7 @@ npm run preview
 | **Process** | 5-step vertical timeline |
 | **Clients** | Client and partner list from CTD's existing site |
 | **Testimonial** | Quote from Aaron Epps, VP, Chase Bank (supplied by CTD) |
+| **FAQ** | 16 questions in 4 groups, wording from CTD's FAQ document (`app/src/faq-data.js`) |
 | **Contact** | Form + social links |
 | **Footer** | Logo, nav, socials, copyright |
 
