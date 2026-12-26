@@ -6,7 +6,7 @@
 
 I built this site entirely on spec to show you what your digital presence could become. No brief, no contract — just a genuine belief that a company with your vision and reach deserves a website that matches it.
 
-What you're looking at is a fully functional, production-ready design: animated hero, full artist roster section, services breakdown, process timeline, testimonials, and a working contact form. Every section was built with your brand in mind — the gold palette, the editorial typography, the cinematic dark aesthetic.
+What you're looking at is a fully functional, production-ready design: animated hero, full artist roster section, services breakdown, process timeline, client list, testimonial, and a working contact form. Every section was built with your brand in mind — the gold palette, the editorial typography, the cinematic dark aesthetic.
 
 If this resonates, I'd love the opportunity to build the real thing alongside your team — tailored to your actual roster, your brand voice, and whatever features matter most to your business. No templates, no shortcuts.
 
@@ -48,7 +48,8 @@ npm run preview
 | **Roster** | 6 artist placeholder cards with gradient backgrounds |
 | **Stats** | Animated counters on scroll |
 | **Process** | 5-step vertical timeline |
-| **Testimonials** | 3 artist/partner quotes |
+| **Clients** | Client and partner list from CTD's existing site |
+| **Testimonial** | Quote from Aaron Epps, VP, Chase Bank (supplied by CTD) |
 | **Contact** | Form + social links |
 | **Footer** | Logo, nav, socials, copyright |
 

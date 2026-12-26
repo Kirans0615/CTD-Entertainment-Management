@@ -7,6 +7,7 @@ import Roster from './components/Roster'
 import Stats from './components/Stats'
 import Process from './components/Process'
 import Clients from './components/Clients'
+import Testimonial from './components/Testimonial'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -24,6 +25,7 @@ export default function App() {
           <Stats />
           <Process />
           <Clients />
+          <Testimonial />
           <Contact />
         </main>
         <Footer />
